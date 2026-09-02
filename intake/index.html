@@ -195,11 +195,10 @@
           <p>Lender release authorization only</p>
         </div>
 
-        <div class="card disabled" data-form="foreign-seller">
-          <span class="coming-soon">Coming Soon</span>
+        <div class="card" data-form="foreign-seller">
           <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zM5.08 16h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zM8.03 8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg></div>
           <h3>Foreign Seller</h3>
-          <p>FIRPTA withholding &mdash; form in development</p>
+          <p>Seller who is not a U.S. citizen or U.S. tax resident (FIRPTA)</p>
         </div>
 
       </div>
@@ -710,9 +709,16 @@
                 <input type="email" name="seller1_email" required maxlength="150">
               </div>
               <div class="field-group">
-                <label>SSN or EIN <span class="required">*</span></label>
-                <input type="text" name="seller1_ssn" required maxlength="11" placeholder="XXX-XX-XXXX or XX-XXXXXXX">
+                <label>Last 4 of SSN/TIN <span class="required">*</span></label>
+                <input type="text" name="seller1_ssn_last4" required maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="last 4 digits only">
               </div>
+            </div>
+            <div class="info-note" style="margin-top:0.5rem">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              <span><strong>For your security, enter only the last 4 digits.</strong> If your full Social Security or taxpayer identification number is needed to prepare closing documents, Jenkins Title will request it through a secure method &mdash; never by ordinary email.</span>
+            </div>
+            <div class="checkbox-group" style="margin-top:0.75rem">
+              <label class="checkbox-item"><input type="checkbox" name="ssn_secure_ack" required> I understand that only the last 4 digits are collected here, and I agree to provide any full identification number required for closing through the secure method Jenkins Title provides (not by ordinary email). <span class="required">*</span></label>
             </div>
           </div>
 
@@ -747,8 +753,8 @@
                 <input type="email" name="seller2_email" maxlength="150">
               </div>
               <div class="field-group">
-                <label>SSN or EIN</label>
-                <input type="text" name="seller2_ssn" maxlength="11" placeholder="XXX-XX-XXXX or XX-XXXXXXX">
+                <label>Last 4 of SSN/TIN</label>
+                <input type="text" name="seller2_ssn_last4" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="last 4 digits only">
               </div>
             </div>
             <div class="field-row single">
@@ -1683,20 +1689,334 @@
 
 
   <!-- ============================================================
-       FOREIGN SELLER (PLACEHOLDER)
+       FOREIGN SELLER (FIRPTA)
        ============================================================ -->
   <section class="bg-sand">
     <div class="container">
       <div class="intake-form" id="form-foreign-seller">
         <button class="form-back" onclick="showPicker()">&larr; Back to form selection</button>
-        <h2 class="form-title">Foreign Seller Information Sheet</h2>
-        <p class="form-subtitle">FIRPTA withholding form &mdash; content in development.</p>
-        <div class="form-section">
-          <div class="info-note">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-            <span>This form is currently being developed. Please contact Jenkins Title directly at <a href="tel:678-572-1910">678-572-1910</a> or <a href="mailto:closing@jenkinstitle.com">closing@jenkinstitle.com</a> for foreign seller intake.</span>
+        <h2 class="form-title">Foreign Seller Information Sheet (FIRPTA)</h2>
+        <p class="form-subtitle">For sellers who are not U.S. citizens or U.S. tax residents. Federal law (FIRPTA) generally requires the buyer to withhold a portion of the sale price when a foreign person sells U.S. real estate.</p>
+
+        <form data-form-type="foreign_seller" onsubmit="return handleSubmit(event)">
+
+          <div class="form-section">
+            <div class="info-note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span><strong>Are you actually a foreign seller?</strong> If every seller is a U.S. citizen, green-card holder, or otherwise a U.S. tax resident, FIRPTA withholding does not apply &mdash; please use the standard <strong>Seller</strong> form instead. You will simply sign a certification of non-foreign status at closing.</span>
+            </div>
+            <div class="checkbox-group" style="margin-top:0.75rem">
+              <label class="checkbox-item"><input type="checkbox" name="fs_foreign_confirm" required> I confirm that at least one seller is a <strong>foreign person</strong> (not a U.S. citizen or U.S. tax resident) for U.S. tax purposes <span class="required">*</span></label>
+            </div>
           </div>
-        </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Transaction Details</div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Order Number</label>
+                <input type="text" name="order_number" maxlength="50">
+              </div>
+              <div class="field-group">
+                <label>Property Address <span class="required">*</span></label>
+                <input type="text" name="property_address" required maxlength="200">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Expected Sale Price <span class="required">*</span></label>
+                <input type="text" name="fs_amount_realized" required maxlength="20" placeholder="$">
+              </div>
+              <div class="field-group">
+                <label>Anticipated Closing Date</label>
+                <input type="date" name="fs_closing_date">
+              </div>
+            </div>
+            <div class="field-row single">
+              <div class="field-group">
+                <label>To your knowledge, will the buyer use the property as a personal residence?</label>
+                <div class="radio-group">
+                  <label class="radio-item"><input type="radio" name="fs_buyer_residence" value="yes"> Yes</label>
+                  <label class="radio-item"><input type="radio" name="fs_buyer_residence" value="no"> No</label>
+                  <label class="radio-item"><input type="radio" name="fs_buyer_residence" value="unknown"> Don't know</label>
+                </div>
+              </div>
+            </div>
+            <div class="info-note" style="margin-top:0.5rem">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>The federal withholding rate is generally <strong>15% of the sale price</strong> (not the gain). If the buyer will use the property as a residence, a reduced 10% rate can apply to sales between $300,000 and $1,000,000, and sales at or under $300,000 may be fully exempt. We will confirm the correct treatment for your closing.</span>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Seller 1 (Foreign Person)</div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Full Legal Name (as on passport) <span class="required">*</span></label>
+                <input type="text" name="fs1_name" required maxlength="150">
+              </div>
+              <div class="field-group">
+                <label>Country of Citizenship <span class="required">*</span></label>
+                <input type="text" name="fs1_citizenship" required maxlength="80">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Country of Tax Residence <span class="required">*</span></label>
+                <input type="text" name="fs1_tax_residence" required maxlength="80">
+              </div>
+              <div class="field-group">
+                <label>Current U.S. Visa / Immigration Status (if any)</label>
+                <input type="text" name="fs1_visa_status" maxlength="80" placeholder="e.g. none, B-2, F-1, H-1B">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" name="fs1_email" required maxlength="150">
+              </div>
+              <div class="field-group">
+                <label>Phone (with country code) <span class="required">*</span></label>
+                <input type="tel" name="fs1_phone" required maxlength="25" placeholder="+__ ...">
+              </div>
+            </div>
+            <div class="field-row single">
+              <div class="field-group">
+                <label>Foreign (Home) Address <span class="required">*</span></label>
+                <input type="text" name="fs1_foreign_address" required maxlength="250" placeholder="Street, City, Province/Region, Postal Code, Country">
+              </div>
+            </div>
+            <div class="field-row single">
+              <div class="field-group">
+                <label>U.S. Mailing Address (if any)</label>
+                <input type="text" name="fs1_us_address" maxlength="250">
+              </div>
+            </div>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" name="fs1_is_entity" onchange="togglePostAddr('fs1-entity-block', this.checked)"> This seller is a <strong>foreign entity</strong> (corporation, partnership, trust or estate) rather than an individual</label>
+            </div>
+            <div class="expandable" id="fs1-entity-block">
+              <div class="field-row" style="margin-top:0.75rem">
+                <div class="field-group">
+                  <label>Entity Legal Name</label>
+                  <input type="text" name="fs1_entity_name" maxlength="150">
+                </div>
+                <div class="field-group">
+                  <label>Country of Formation</label>
+                  <input type="text" name="fs1_entity_country" maxlength="80">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label>Entity Type</label>
+                  <input type="text" name="fs1_entity_type" maxlength="80" placeholder="e.g. corporation, partnership, trust">
+                </div>
+                <div class="field-group">
+                  <label>Authorized Signer Name &amp; Title</label>
+                  <input type="text" name="fs1_entity_signer" maxlength="150">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="expand-toggle" onclick="toggleExpand(this, 'fs-seller2-section')">+ Add Second Seller</button>
+          </div>
+          <div class="form-section expandable" id="fs-seller2-section">
+            <div class="form-section-title">Seller 2</div>
+            <div class="info-note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>If Seller 2 is a U.S. citizen or U.S. tax resident, note that below &mdash; withholding is generally computed on the foreign seller's share only.</span>
+            </div>
+            <div class="field-row" style="margin-top:0.75rem">
+              <div class="field-group">
+                <label>Full Legal Name</label>
+                <input type="text" name="fs2_name" maxlength="150">
+              </div>
+              <div class="field-group">
+                <label>Country of Citizenship</label>
+                <input type="text" name="fs2_citizenship" maxlength="80">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Email</label>
+                <input type="email" name="fs2_email" maxlength="150">
+              </div>
+              <div class="field-group">
+                <label>Phone (with country code)</label>
+                <input type="tel" name="fs2_phone" maxlength="25">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Is Seller 2 also a foreign person?</label>
+                <div class="radio-group">
+                  <label class="radio-item"><input type="radio" name="fs2_foreign" value="yes"> Yes</label>
+                  <label class="radio-item"><input type="radio" name="fs2_foreign" value="no"> No &mdash; U.S. person</label>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Each Seller's Ownership Share (%)</label>
+                <input type="text" name="fs_ownership_split" maxlength="80" placeholder="e.g. 50 / 50">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">U.S. Taxpayer Identification Number (SSN / ITIN)</div>
+            <div class="info-note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              <span><strong>For your security, do NOT enter your SSN or ITIN on this form.</strong> A U.S. taxpayer identification number is required for the IRS withholding filings (Forms 8288 and 8288-A, and Form 8288-B if a reduced-withholding certificate is requested). Jenkins Title will request your number through a <strong>secure channel</strong> before closing &mdash; never send it by ordinary email.</span>
+            </div>
+            <div class="field-row single" style="margin-top:1rem">
+              <div class="field-group">
+                <label>Which best describes your situation? <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-item"><input type="radio" name="fs_tin_status" value="have_tin" required onclick="togglePostAddr('fs-itin-help', false)"> I have an SSN or ITIN</label>
+                  <label class="radio-item"><input type="radio" name="fs_tin_status" value="applied" onclick="togglePostAddr('fs-itin-help', false)"> I have applied (W-7 pending)</label>
+                  <label class="radio-item"><input type="radio" name="fs_tin_status" value="none" onclick="togglePostAddr('fs-itin-help', true)"> I do not have one yet</label>
+                </div>
+              </div>
+            </div>
+            <div class="expandable" id="fs-itin-help">
+              <div class="info-note" style="margin-top:0.75rem">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span>An ITIN application (IRS Form W-7) can be submitted together with the withholding filings, but starting early avoids delays &mdash; especially if you plan to request a reduced-withholding certificate. We can coordinate with your tax advisor or refer you to an IRS Certifying Acceptance Agent.</span>
+              </div>
+              <div class="checkbox-group" style="margin-top:0.5rem">
+                <label class="checkbox-item"><input type="checkbox" name="fs_itin_help_requested"> I would like assistance or a referral for the ITIN application</label>
+              </div>
+            </div>
+            <div class="checkbox-group" style="margin-top:1rem">
+              <label class="checkbox-item"><input type="checkbox" name="fs_tin_secure_ack" required> I understand my U.S. taxpayer identification number is required for the IRS withholding filings, and I agree to provide it to Jenkins Title through the secure method they provide before closing. I will not send it by ordinary email. <span class="required">*</span></label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Withholding Reduction &amp; Tax Matters</div>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" name="fs_8288b_interest" onchange="togglePostAddr('fs-8288b-note', this.checked)"> I am interested in applying for a <strong>reduced or zero withholding certificate</strong> (IRS Form 8288-B) &mdash; for example, because my actual tax on the sale will be less than the standard withholding</label>
+              <label class="checkbox-item"><input type="checkbox" name="fs_nonrecognition" onchange="togglePostAddr('fs-treaty-block', this.checked)"> I believe a <strong>tax treaty or nonrecognition provision</strong> applies to this sale</label>
+              <label class="checkbox-item"><input type="checkbox" name="fs_has_advisor" onchange="togglePostAddr('fs-advisor-block', this.checked)"> I have a U.S. tax advisor / CPA</label>
+            </div>
+            <div class="expandable" id="fs-8288b-note">
+              <div class="info-note" style="margin-top:0.75rem">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span>A Form 8288-B application must be filed <strong>on or before the closing date</strong>, and it requires a taxpayer identification number. If a timely application is pending, the withheld amount is held in escrow until the IRS responds instead of being sent to the IRS. Please tell us as early as possible.</span>
+              </div>
+            </div>
+            <div class="expandable" id="fs-treaty-block">
+              <div class="field-row single" style="margin-top:0.75rem">
+                <div class="field-group">
+                  <label>Briefly describe the treaty or provision you believe applies</label>
+                  <input type="text" name="fs_treaty_detail" maxlength="250">
+                </div>
+              </div>
+            </div>
+            <div class="expandable" id="fs-advisor-block">
+              <div class="field-row" style="margin-top:0.75rem">
+                <div class="field-group">
+                  <label>Advisor / CPA Name</label>
+                  <input type="text" name="fs_advisor_name" maxlength="150">
+                </div>
+                <div class="field-group">
+                  <label>Advisor Email or Phone</label>
+                  <input type="text" name="fs_advisor_contact" maxlength="150">
+                </div>
+              </div>
+              <div class="checkbox-group">
+                <label class="checkbox-item"><input type="checkbox" name="fs_advisor_authorize"> Jenkins Title may communicate directly with this advisor about the withholding</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">State Withholding (Georgia)</div>
+            <div class="field-row single">
+              <div class="field-group">
+                <label>Are you a Georgia resident for state income tax purposes?</label>
+                <div class="radio-group">
+                  <label class="radio-item"><input type="radio" name="fs_ga_resident" value="yes"> Yes</label>
+                  <label class="radio-item"><input type="radio" name="fs_ga_resident" value="no"> No</label>
+                </div>
+              </div>
+            </div>
+            <div class="info-note" style="margin-top:0.5rem">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>Georgia separately requires withholding on sales by <strong>nonresident</strong> sellers (generally 3%). This is in addition to the federal FIRPTA withholding; we will compute both at closing.</span>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Funds &amp; Documents After Closing</div>
+            <div class="field-row single">
+              <div class="field-group">
+                <label>Where will your sale proceeds be sent?</label>
+                <div class="radio-group">
+                  <label class="radio-item"><input type="radio" name="fs_proceeds_dest" value="us_account"> U.S. bank account</label>
+                  <label class="radio-item"><input type="radio" name="fs_proceeds_dest" value="foreign_account"> Foreign bank account</label>
+                  <label class="radio-item"><input type="radio" name="fs_proceeds_dest" value="undecided"> Not decided yet</label>
+                </div>
+              </div>
+            </div>
+            <div class="field-row single">
+              <div class="field-group">
+                <label>Mailing Address for Post-Closing Documents (IRS Form 8288-A copy, etc.)</label>
+                <input type="text" name="fs_post_closing_address" maxlength="250">
+              </div>
+            </div>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" name="fs_mail_away"> I will not attend closing in person (mail-away / remote signing requested)</label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="legal-text">
+              This form helps Jenkins Title, LLC administer the withholding required by federal and Georgia law for your closing. It is not tax or legal advice about your individual situation &mdash; please consult your own tax advisor. Seller(s) certify the information above is complete and accurate and agree that Jenkins Title, LLC may rely on it in preparing the closing documents and required withholding filings.
+            </div>
+            <div class="field-row">
+              <div class="signature-block">
+                <div class="signature-label">Seller 1 Signature <span class="required">*</span></div>
+                <div class="signature-canvas-wrap">
+                  <canvas data-sig="fs1_signature"></canvas>
+                </div>
+                <div class="signature-actions">
+                  <button type="button" onclick="clearSignature(this)">Clear</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Date <span class="required">*</span></label>
+                <input type="date" name="fs1_signature_date" required>
+              </div>
+            </div>
+            <div class="field-row" id="fs-seller2-sig-row" style="display:none">
+              <div class="signature-block">
+                <div class="signature-label">Seller 2 Signature</div>
+                <div class="signature-canvas-wrap">
+                  <canvas data-sig="fs2_signature"></canvas>
+                </div>
+                <div class="signature-actions">
+                  <button type="button" onclick="clearSignature(this)">Clear</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Date</label>
+                <input type="date" name="fs2_signature_date">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-submit">
+            <div class="sms-consent">
+              <input type="checkbox" id="sms_consent_6" name="sms_consent" value="Yes">
+              <label for="sms_consent_6">By checking this box, you agree to receive SMS text messages from Jenkins Title, LLC and its affiliated law firm, Maple Bridge Law LLC, about your closing (for example, closing confirmations, document requests, appointment reminders, and transaction updates). Consent is not a condition of purchasing any services. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time and HELP for help. See our <a href="../privacy-policy.html" target="_blank">Privacy Policy</a> and <a href="../terms-of-service.html" target="_blank">Terms of Service</a>.</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit &amp; Download Signed Copy</button>
+            <p class="submit-note">You will receive a PDF copy of your signed form for your records.</p>
+          </div>
+        </form>
       </div>
     </div>
   </section>

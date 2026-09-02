@@ -91,6 +91,9 @@
     if (targetId === 'seller2-section-si') {
       document.getElementById('seller2-sig-row-si').style.display = isVisible ? 'none' : '';
     }
+    if (targetId === 'fs-seller2-section') {
+      document.getElementById('fs-seller2-sig-row').style.display = isVisible ? 'none' : '';
+    }
   };
 
   // ---- Conditional Fields ----
@@ -232,7 +235,8 @@
       buyer_entity: "Entity Buyer's Pre-Closing Information Sheet",
       seller_individual: "Seller's Pre-Closing Information Sheet",
       seller_entity: "Entity Seller Pre-Closing Information Sheet",
-      seller_authorization: "Authorization for Release of Information"
+      seller_authorization: "Authorization for Release of Information",
+      foreign_seller: "Foreign Seller Information Sheet (FIRPTA)"
     };
 
     var pageWidth = 612;
@@ -340,8 +344,8 @@
         { section: 'Document Delivery', fields: [['Physical Documents', 'physical_docs'], ['Mail To', 'physical_docs_address']] }
       ],
       seller_individual: [
-        { section: 'Seller 1', fields: [['Full Legal Name', 'seller1_name'], ['Home Phone', 'seller1_home_phone'], ['Work Phone', 'seller1_work_phone'], ['Cell Phone', 'seller1_cell_phone'], ['Email', 'seller1_email'], ['SSN/EIN', 'seller1_ssn']] },
-        { section: 'Seller 2', fields: [['Full Legal Name', 'seller2_name'], ['Home Phone', 'seller2_home_phone'], ['Work Phone', 'seller2_work_phone'], ['Cell Phone', 'seller2_cell_phone'], ['Email', 'seller2_email'], ['SSN/EIN', 'seller2_ssn'], ['Relationship', 'seller_relationship']] },
+        { section: 'Seller 1', fields: [['Full Legal Name', 'seller1_name'], ['Home Phone', 'seller1_home_phone'], ['Work Phone', 'seller1_work_phone'], ['Cell Phone', 'seller1_cell_phone'], ['Email', 'seller1_email'], ['Last 4 SSN/TIN', 'seller1_ssn_last4'], ['Secure-Channel Acknowledgment', 'ssn_secure_ack']] },
+        { section: 'Seller 2', fields: [['Full Legal Name', 'seller2_name'], ['Home Phone', 'seller2_home_phone'], ['Work Phone', 'seller2_work_phone'], ['Cell Phone', 'seller2_cell_phone'], ['Email', 'seller2_email'], ['Last 4 SSN/TIN', 'seller2_ssn_last4'], ['Relationship', 'seller_relationship']] },
         { section: 'Closing Details', fields: [['Mail-Away', 'mail_away'], ['POA', 'poa'], ['Deceased Owner', 'deceased_owner'], ['Marital Status', 'marital_status']] },
         { section: 'Tax Questionnaire', fields: [['Resident of Property State', 'tax_resident'], ['U.S. Citizen/Permanent Resident', 'tax_us_citizen'], ['Primary Residence 2/5yr', 'tax_primary_residence'], ['Homestead Exemption', 'tax_homestead'], ['Filing in Property State', 'tax_filing'], ['Active Lawsuit', 'tax_lawsuit'], ['Divorce', 'tax_divorce'], ['Bankruptcy', 'tax_bankruptcy'], ['Property Tax Appeal', 'tax_appeal'], ['Lease on Property', 'tax_lease']] },
         { section: 'Mailing', fields: [['Current Mailing Address', 'current_mailing_address'], ['Post-Closing Address', 'post_closing_address']] },
@@ -366,6 +370,16 @@
       ],
       seller_authorization: [
         { section: 'Lender Information', fields: [['1st Lender', 'lender1_name'], ['1st Loan #', 'lender1_loan_number'], ['2nd Lender', 'lender2_name'], ['2nd Loan #', 'lender2_loan_number'], ['3rd Lender', 'lender3_name'], ['3rd Loan #', 'lender3_loan_number']] }
+      ],
+      foreign_seller: [
+        { section: 'Foreign Person Confirmation', fields: [['At Least One Foreign Seller Confirmed', 'fs_foreign_confirm']] },
+        { section: 'Transaction', fields: [['Expected Sale Price', 'fs_amount_realized'], ['Anticipated Closing Date', 'fs_closing_date'], ['Buyer Will Use As Residence', 'fs_buyer_residence']] },
+        { section: 'Seller 1 (Foreign Person)', fields: [['Full Legal Name', 'fs1_name'], ['Country of Citizenship', 'fs1_citizenship'], ['Country of Tax Residence', 'fs1_tax_residence'], ['U.S. Visa/Immigration Status', 'fs1_visa_status'], ['Email', 'fs1_email'], ['Phone', 'fs1_phone'], ['Foreign Address', 'fs1_foreign_address'], ['U.S. Mailing Address', 'fs1_us_address'], ['Is Foreign Entity', 'fs1_is_entity'], ['Entity Legal Name', 'fs1_entity_name'], ['Country of Formation', 'fs1_entity_country'], ['Entity Type', 'fs1_entity_type'], ['Authorized Signer', 'fs1_entity_signer']] },
+        { section: 'Seller 2', fields: [['Full Legal Name', 'fs2_name'], ['Country of Citizenship', 'fs2_citizenship'], ['Email', 'fs2_email'], ['Phone', 'fs2_phone'], ['Seller 2 Foreign Person', 'fs2_foreign'], ['Ownership Split', 'fs_ownership_split']] },
+        { section: 'U.S. Taxpayer ID (no number collected on this form)', fields: [['TIN Status', 'fs_tin_status'], ['ITIN Application Assistance Requested', 'fs_itin_help_requested'], ['Agrees To Provide TIN Via Secure Channel', 'fs_tin_secure_ack']] },
+        { section: 'Withholding Reduction & Tax Matters', fields: [['Interested in 8288-B Reduced Withholding', 'fs_8288b_interest'], ['Treaty/Nonrecognition Claimed', 'fs_nonrecognition'], ['Treaty Detail', 'fs_treaty_detail'], ['Has U.S. Tax Advisor', 'fs_has_advisor'], ['Advisor Name', 'fs_advisor_name'], ['Advisor Contact', 'fs_advisor_contact'], ['May Contact Advisor Directly', 'fs_advisor_authorize']] },
+        { section: 'Georgia Withholding', fields: [['Georgia Resident', 'fs_ga_resident']] },
+        { section: 'Funds & Post-Closing', fields: [['Proceeds Destination', 'fs_proceeds_dest'], ['Post-Closing Mailing Address', 'fs_post_closing_address'], ['Mail-Away Requested', 'fs_mail_away']] }
       ]
     };
 
@@ -400,7 +414,7 @@
     }
 
     // Date
-    var sigDateField = formData.signature_date || formData.seller1_signature_date || '';
+    var sigDateField = formData.signature_date || formData.seller1_signature_date || formData.fs1_signature_date || '';
     if (sigDateField) {
       drawField('Date', sigDateField);
     }
@@ -429,6 +443,29 @@
     return blob;
   }
 
+  // ---- Idempotency key ----
+  // One UUID per form-fill session, cached on the form element so a retry after
+  // a network error reuses the same key (backend dedupes on it). Cleared on a
+  // successful submission so the next genuinely-new submission gets a fresh key.
+  function makeUuid() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    // Fallback for older browsers: RFC-4122 v4 from getRandomValues.
+    var b = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = [];
+    for (var i = 0; i < 16; i++) h.push((b[i] + 0x100).toString(16).slice(1));
+    return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' +
+      h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' + h.slice(10, 16).join('');
+  }
+  function getSubmissionUuid(form) {
+    if (!form.dataset.submissionUuid) form.dataset.submissionUuid = makeUuid();
+    return form.dataset.submissionUuid;
+  }
+
   // ---- Submit Handler ----
   window.handleSubmit = async function (event) {
     event.preventDefault();
@@ -455,6 +492,7 @@
         var pdfBase64 = await blobToBase64(pdfBlob);
         var payload = {
           form_type: formType,
+          submission_uuid: getSubmissionUuid(form),
           order_number: formData.order_number || null,
           property_address: formData.property_address,
           data: formData,
@@ -469,9 +507,15 @@
         });
 
         if (!response.ok) {
-          throw new Error('Submission failed: ' + response.status);
+          var errBody = await response.json().catch(function () { return {}; });
+          var detail = errBody.details ? errBody.details.join('; ') : 'status ' + response.status;
+          throw new Error('Submission failed: ' + detail);
         }
       }
+
+      // Submission succeeded — drop the idempotency key so a later, genuinely
+      // new submission of the same form gets a fresh one.
+      delete form.dataset.submissionUuid;
 
       // Show confirmation
       allForms.forEach(function (f) { f.classList.remove('active'); });
@@ -480,8 +524,17 @@
 
     } catch (err) {
       console.error('Submission error:', err);
-      alert('Your signed PDF has been downloaded. ' +
-        (API_URL ? 'However, there was an error submitting to our server. Please email the downloaded PDF to closing@jenkinstitle.com.' : 'Please email it to closing@jenkinstitle.com.'));
+      var msg = 'Your signed PDF has been downloaded. ';
+      if (API_URL) {
+        msg += 'However, there was an error submitting to our server. ';
+        if (err.message.includes('Submission failed:')) {
+          msg += '\n\nDetails: ' + err.message.replace('Submission failed: ', '') + '\n\n';
+        }
+        msg += 'Please email the downloaded PDF to closing@jenkinstitle.com.';
+      } else {
+        msg += 'Please email it to closing@jenkinstitle.com.';
+      }
+      alert(msg);
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
