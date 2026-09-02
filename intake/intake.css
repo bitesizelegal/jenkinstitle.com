@@ -432,3 +432,30 @@
     gap: 0.4rem;
   }
 }
+
+/* ---- SMS CONSENT (10DLC) ---- */
+.sms-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  background: var(--sand, #FAF8F5);
+  border: 1px solid var(--border, #E8E4DF);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: left;
+  color: var(--text-mid, #4A4A5A);
+}
+.sms-consent input[type="checkbox"] {
+  accent-color: var(--teal, #3AAFA9);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+.sms-consent label { cursor: pointer; font-weight: 400; margin: 0; }
+.foot-legal { display: inline-block; margin-top: 0.4rem; }
+.foot-legal a { color: rgba(255,255,255,0.6); }
+.foot-legal a:hover { color: var(--teal, #3AAFA9); }
